@@ -1,0 +1,19 @@
+.gitignore
+  s_cf5a8e1cc2b798::t_dce360ccaf41db 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "be71c5589ee2928319f223392fa32e54ebef7653",
+  "prompts": {},
+  "sessions": {
+    "s_cf5a8e1cc2b798": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e5f3266-5215-494a-9cda-60c65113f17b",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Juanlink22 <juan.ucarrillo+meli@mercadolibre.com.co>"
+    }
+  }
+}
