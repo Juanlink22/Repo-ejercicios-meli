@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Maven build output
+target/
+
+# Spring Boot
+*.jar
+*.war
