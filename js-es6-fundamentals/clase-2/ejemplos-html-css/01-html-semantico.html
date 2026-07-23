@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 - HTML Semántico</title>
+  <link rel="stylesheet" href="01-html-semantico.css" />
+</head>
+<body>
+
+  <!--
+    <header>: encabezado de la página (o de una sección). Acá va el logo/título
+    del sitio y la navegación principal. No es lo mismo que un <div class="header">:
+    los navegadores, lectores de pantalla y buscadores YA SABEN que esto es
+    el encabezado, sin depender de una clase CSS que podría llamarse de cualquier forma.
+  -->
+  <header>
+    <h1>Blog de Tecnología</h1>
+
+    <!--
+      <nav>: agrupa los links de navegación principal del sitio.
+      Un lector de pantalla puede saltar directo a "todas las navegaciones"
+      de la página gracias a esta etiqueta, algo que un <div> no permite.
+    -->
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#articulo">Artículo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--
+    <main>: contiene el contenido PRINCIPAL de la página (único por página).
+    Le dice al navegador "acá está lo importante", permitiendo saltar
+    directamente a este contenido sin pasar por el header/nav repetidos
+    en cada página del sitio.
+  -->
+  <main>
+
+    <!--
+      <article>: contenido que tiene sentido por sí solo, independiente del resto
+      de la página (podría distribuirse solo, por ejemplo vía RSS). Una nota de blog,
+      un post, una noticia. Usamos <article> en vez de <div> porque este bloque
+      es "una unidad completa de contenido", no solo un contenedor visual.
+    -->
+    <article id="articulo">
+      <!--
+        Jerarquía de headings: un solo <h1> en toda la página (ya usado arriba,
+        en el header). Acá adentro del artículo empezamos con <h2> para el título
+        del artículo, y <h3> para subtítulos internos — SIN saltar de h2 a h4.
+        Esto no es solo estético: los lectores de pantalla arman un "índice"
+        de la página basado en los niveles de heading, y saltear niveles rompe esa navegación.
+      -->
+      <h2>Por qué HTML semántico importa</h2>
+      <p>
+        Publicado el <time datetime="2026-07-14">14 de julio de 2026</time>
+      </p>
+
+      <!--
+        <section>: agrupa contenido relacionado bajo un mismo tema, generalmente
+        con su propio heading. A diferencia de <article>, una <section> no tiene
+        por qué tener sentido "sola" fuera de este artículo.
+      -->
+      <section>
+        <h3>Accesibilidad</h3>
+        <p>
+          Las etiquetas semánticas le dan significado al contenido, no solo estilo.
+          Un lector de pantalla puede anunciar "navegación principal" o "contenido
+          principal" gracias a <code>&lt;nav&gt;</code> y <code>&lt;main&gt;</code>,
+          algo imposible de saber con un <code>&lt;div&gt;</code> genérico.
+        </p>
+      </section>
+
+      <section>
+        <h3>SEO</h3>
+        <p>
+          Los buscadores usan la estructura semántica para entender qué es el
+          contenido principal de la página y qué es solo navegación o barra lateral.
+        </p>
+      </section>
+    </article>
+
+    <!--
+      <aside>: contenido relacionado pero secundario respecto al contenido principal
+      (una barra lateral, links relacionados, publicidad). Se podría sacar de la
+      página sin que el artículo pierda sentido — por eso no es parte del <article>.
+    -->
+    <aside>
+      <h2>Artículos relacionados</h2>
+      <ul>
+        <li><a href="#">Flexbox en 5 minutos</a></li>
+        <li><a href="#">CSS Grid para layouts complejos</a></li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!--
+    <footer>: pie de página (o de una sección). Información de cierre:
+    copyright, links secundarios, datos de contacto. Igual que <header>,
+    el navegador y las herramientas de accesibilidad ya entienden qué rol cumple,
+    sin depender de una clase CSS.
+  -->
+  <footer id="contacto">
+    <p>&copy; 2026 Blog de Tecnología. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

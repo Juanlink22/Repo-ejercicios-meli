@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Productos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header semántico: logo + navegación principal -->
+  <header class="site-header">
+    <div class="logo">MiCatálogo</div>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: sección de bienvenida centrada con Flexbox, con título, texto y botón -->
+    <section class="hero">
+      <h1>Encontrá lo que necesitás</h1>
+      <p>Los mejores productos de tecnología, en un solo lugar.</p>
+      <a class="hero-cta" href="#productos">Ver productos</a>
+    </section>
+
+    <section id="productos" aria-labelledby="productos-heading">
+      <h2 id="productos-heading">Productos</h2>
+
+      <!--
+        Contenedor del grid de cards. Queda vacío en el HTML: las cards
+        se insertan dinámicamente desde app.js usando el catálogo de
+        productosIniciales (definido en catalogo.js).
+      -->
+      <div class="grid-productos" id="grid-productos">
+        <!-- Las cards se insertan acá vía JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <p>Contacto: <a href="mailto:contacto@micatalogo.com">contacto@micatalogo.com</a> · +54 11 5555-0000</p>
+    <p>&copy; 2026 MiCatálogo. Todos los derechos reservados.</p>
+  </footer>
+
+  <!--
+    catalogo.js tiene que cargarse ANTES que app.js: define las funciones
+    (agregarProducto, formatearProducto, obtenerDisponibles, etc.) y el
+    array productosIniciales que app.js usa para armar las cards.
+  -->
+  <script src="catalogo.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

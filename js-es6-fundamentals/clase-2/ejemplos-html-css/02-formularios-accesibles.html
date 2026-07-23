@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 - Formularios Accesibles</title>
+  <link rel="stylesheet" href="02-formularios-accesibles.css" />
+</head>
+<body>
+
+  <h1>Formularios accesibles</h1>
+
+  <!--
+    ============================================================
+    EJEMPLO MALO: input sin label
+    ============================================================
+    Un lector de pantalla, al llegar a este input, solo puede anunciar
+    "campo de texto en blanco" — no sabe qué se supone que hay que escribir.
+    Tampoco se puede hacer click en un texto para enfocar el campo:
+    solo funciona si el usuario clickea justo arriba del input.
+  -->
+  <section>
+    <h2>❌ Ejemplo malo (sin label)</h2>
+    <p>Placeholder no reemplaza a un label: desaparece al escribir y no lo leen todos los lectores de pantalla.</p>
+    <input type="text" placeholder="Nombre" />
+  </section>
+
+  <!--
+    ============================================================
+    EJEMPLO BUENO: label asociado con for/id
+    ============================================================
+    El atributo "for" del label tiene que coincidir con el "id" del input.
+    Esto asocia programáticamente el texto con el campo: un lector de
+    pantalla anuncia "Nombre, campo de texto" y, además, hacer click
+    en el texto "Nombre" también enfoca el input (mejor usabilidad para todos).
+  -->
+  <section>
+    <h2>✅ Ejemplo bueno (con label)</h2>
+    <form>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" />
+      </div>
+
+      <!--
+        <fieldset> + <legend>: agrupa un conjunto de campos relacionados
+        (acá, los radio buttons) bajo un mismo título. Un lector de pantalla
+        anuncia la <legend> antes de cada radio button del grupo, dando contexto
+        ("Método de contacto preferido: Email" en vez de solo "Email").
+      -->
+      <fieldset>
+        <legend>Método de contacto preferido</legend>
+
+        <div class="radio-opcion">
+          <input type="radio" id="contacto-email" name="contacto" value="email" checked />
+          <label for="contacto-email">Email</label>
+        </div>
+
+        <div class="radio-opcion">
+          <input type="radio" id="contacto-telefono" name="contacto" value="telefono" />
+          <label for="contacto-telefono">Teléfono</label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+      </div>
+
+      <!--
+        aria-label: cuando el texto visible del botón no alcanza para describir
+        la acción (o cuando no hay texto, por ejemplo un ícono), aria-label le da
+        al lector de pantalla una descripción más completa sin cambiar lo que se ve.
+      -->
+      <button type="submit" aria-label="Enviar formulario de contacto">
+        Enviar
+      </button>
+    </form>
+  </section>
+
+</body>
+</html>
