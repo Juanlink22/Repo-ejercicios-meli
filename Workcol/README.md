@@ -13,6 +13,9 @@ API REST construida con Spring Boot para practicar una arquitectura en capas, pe
 - H2 para las pruebas automáticas
 - Lombok para generar getters, setters y `toString`
 
+El proyecto usa DTOs `record`, Bean Validation, excepciones propias y un
+`@RestControllerAdvice` para mantener respuestas HTTP consistentes.
+
 ## Cómo ejecutar el proyecto
 
 1. Verificar que MySQL esté iniciado.
@@ -37,7 +40,9 @@ spring.datasource.username=root
 spring.datasource.password=
 ```
 
-La contraseña está vacía.
+Para este ejercicio la contraseña local está vacía. En un entorno real, las
+credenciales deben configurarse fuera del código y nunca deben subirse al
+repositorio.
 
 ## Arquitectura del proyecto
 
@@ -309,7 +314,13 @@ El nombre del usuario es obligatorio y único en la base de datos.
 - Se agregó `GlobalExceptionHandler` para centralizar respuestas `400`, `404`, `409` y `500`.
 - El Service valida duplicados y lanza las excepciones; el Controller solo coordina HTTP.
 - Se agregó H2 para que las pruebas no dependan de las credenciales de MySQL.
-- Se corrigió la contraseña vacía en `application.properties`: debe escribirse como `spring.datasource.password=` y no como `spring.datasource.password=""`.
+- Se documentó la configuración local de MySQL sin incluir credenciales reales.
+- Los tests web construyen `ProductoRequestDTO` y usan `ObjectMapper` para
+  serializar el request, en lugar de mantener JSON escrito manualmente.
+- Se reemplazaron valores sin significado, como el ID inexistente del test,
+  por constantes con nombres descriptivos.
+- Se revisaron los imports de las entidades para evitar imports comodín
+  innecesarios.
 
 ## Pruebas
 
@@ -324,12 +335,15 @@ Las pruebas usan una base H2 en memoria configurada en `src/test/resources/appli
 Las pruebas comprueban:
 
 - Que el listado devuelve los productos guardados.
-- Que un producto válido devuelve `201 Created`.
+- Que un producto válido construido desde `ProductoRequestDTO` devuelve `201 Created`.
 - Que un precio negativo devuelve `400 Bad Request`.
 - Que un producto inexistente devuelve `404 Not Found`.
 - Que un producto duplicado devuelve `409 Conflict`.
 - Que un usuario válido devuelve un DTO sin exponer `pedidos`.
 - Que un usuario vacío, inexistente o duplicado devuelve el error correspondiente.
+
+Actualmente hay 10 pruebas automatizadas: 5 de productos, 4 de usuarios y 1
+de contexto de Spring. Se ejecutan contra una base H2 en memoria.
 
 ## Notas
 
