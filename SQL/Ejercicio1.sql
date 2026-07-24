@@ -1,7 +1,8 @@
 -- Paso 1: Crear tablas
-Create database Ejercicio1;
+DROP DATABASE IF EXISTS Ejercicio1;
+CREATE DATABASE IF NOT EXISTS Ejercicio1;
 
-use Ejercicio1;
+USE Ejercicio1;
 
 CREATE TABLE clientes (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -50,14 +51,3 @@ CREATE INDEX idx_pedidos_id_cliente ON pedidos(id_cliente);
 
 
 SHOW INDEX FROM pedidos;
-
-
-CREATE TABLE `pedidos` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `id_cliente` int NOT NULL,
-  `total` decimal(10,2) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `idx_pedidos_id_cliente` (`id_cliente`),
-  CONSTRAINT `pedidos_ibfk_1` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-

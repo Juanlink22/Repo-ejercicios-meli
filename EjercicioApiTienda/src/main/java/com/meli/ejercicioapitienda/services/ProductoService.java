@@ -6,12 +6,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
 public class ProductoService {
 
     private final List<Producto> productos = new ArrayList<>();
+    private long siguienteId = 6L;
 
 
     public ProductoService() {
@@ -30,7 +32,7 @@ public class ProductoService {
 
     public Optional<ProductoDTO> buscarPorId(Long id) {
         for (Producto producto : productos) {
-            if (producto.getId() == id) {
+            if (Objects.equals(producto.getId(), id)) {
                 return Optional.of(ProductoDTO.desdeProducto(producto));
             }
         }
@@ -46,18 +48,20 @@ public class ProductoService {
     }
 
     public ProductoDTO crear(Producto producto) {
+        producto.setId(siguienteId);
+        siguienteId++;
         productos.add(producto);
         return ProductoDTO.desdeProducto(producto);
     }
 
 
     public boolean eliminar(Long id) {
-        return productos.removeIf(producto -> producto.getId() == id);
+        return productos.removeIf(producto -> Objects.equals(producto.getId(), id));
     }
 
     public Optional<ProductoDTO> actualizar(Long id, Producto productoActualizado) {
         for (Producto producto : productos) {
-            if (producto.getId() == id) {
+            if (Objects.equals(producto.getId(), id)) {
                 producto.setNombre(productoActualizado.getNombre());
                 producto.setPrecio(productoActualizado.getPrecio());
                 return Optional.of(ProductoDTO.desdeProducto(producto));

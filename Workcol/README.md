@@ -324,6 +324,12 @@ El nombre del usuario es obligatorio y único en la base de datos.
 
 ## Pruebas
 
+Las notas explicativas de los tests y de la arquitectura están en
+[`NOTAS_APRENDIZAJE.md`](NOTAS_APRENDIZAJE.md).
+
+La guía paso a paso para probar la API desde Postman está en
+[`GUIA_PRUEBAS_POSTMAN.md`](GUIA_PRUEBAS_POSTMAN.md).
+
 Para ejecutar las pruebas:
 
 ```bash
@@ -339,10 +345,14 @@ Las pruebas comprueban:
 - Que un precio negativo devuelve `400 Bad Request`.
 - Que un producto inexistente devuelve `404 Not Found`.
 - Que un producto duplicado devuelve `409 Conflict`.
+- Que un producto se puede actualizar con `PUT`.
+- Que un producto se puede eliminar con `DELETE` y devuelve `204 No Content`.
+- Que la paginación respeta el tamaño de página y devuelve sus metadatos.
+- Que el filtro por categoría solo devuelve productos de la categoría solicitada.
 - Que un usuario válido devuelve un DTO sin exponer `pedidos`.
 - Que un usuario vacío, inexistente o duplicado devuelve el error correspondiente.
 
-Actualmente hay 10 pruebas automatizadas: 5 de productos, 4 de usuarios y 1
+Actualmente hay 14 pruebas automatizadas: 9 de productos, 4 de usuarios y 1
 de contexto de Spring. Se ejecutan contra una base H2 en memoria.
 
 ## Notas

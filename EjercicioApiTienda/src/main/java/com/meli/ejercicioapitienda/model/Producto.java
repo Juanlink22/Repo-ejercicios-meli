@@ -2,25 +2,25 @@ package com.meli.ejercicioapitienda.model;
 
 public class Producto {
 
-    private long id;
+    private Long id;
     private String nombre;
     private double precio;
 
     public Producto() {
     }
 
-    public Producto(String nombre, long id, double precio) {
+    public Producto(String nombre, Long id, double precio) {
         this.nombre = nombre;
         this.id = id;
         this.precio = precio;
     }
 
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
