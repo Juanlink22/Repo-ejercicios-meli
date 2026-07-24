@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 - DOM Básico</title>
+  <link rel="stylesheet" href="07-dom-basico.css" />
+</head>
+<body>
+
+  <h1>DOM básico: seleccionar, modificar, crear</h1>
+
+  <!--
+    ============================================================
+    1. Seleccionar elementos: querySelector
+    ============================================================
+    document.querySelector("selector") busca dentro de TODA la página
+    (usando la misma sintaxis de selectores que ya usamos en CSS) y devuelve
+    el PRIMER elemento que coincide. Si no encuentra nada, devuelve null.
+  -->
+  <section>
+    <h2>1. querySelector</h2>
+    <p id="parrafo-demo">Este párrafo va a cambiar cuando apretés el botón.</p>
+    <button id="boton-cambiar-texto">Cambiar texto</button>
+  </section>
+
+  <!--
+    ============================================================
+    2. Modificar contenido: textContent vs innerHTML
+    ============================================================
+    textContent solo puede poner TEXTO plano (si le pasás HTML, lo muestra
+    tal cual, como texto literal, sin interpretarlo).
+    innerHTML SÍ interpreta HTML: si le pasás un string con etiquetas,
+    las crea como elementos reales de la página.
+  -->
+  <section>
+    <h2>2. textContent vs innerHTML</h2>
+    <p id="con-textcontent">-</p>
+    <p id="con-innerhtml">-</p>
+    <button id="boton-comparar">Probar la diferencia</button>
+  </section>
+
+  <!--
+    ============================================================
+    3. Modificar clases: classList
+    ============================================================
+    classList.toggle("clase") agrega la clase si no la tiene, o la saca
+    si ya la tiene. También existen classList.add() y classList.remove()
+    para casos donde querés forzar un estado en vez de alternarlo.
+  -->
+  <section>
+    <h2>3. classList.toggle</h2>
+    <div id="caja-toggle" class="caja">Clickeame</div>
+  </section>
+
+  <!--
+    ============================================================
+    4. Crear elementos dinámicamente desde un array (¡esto es lo que
+    necesitás para el ejercicio de la landing!)
+    ============================================================
+    Patrón típico: tenés datos (un array), los transformás con map() en
+    un array de strings HTML, los unís con join(""), y el resultado se
+    inserta de una sola vez con innerHTML dentro de un contenedor vacío.
+  -->
+  <section>
+    <h2>4. Insertar una lista generada desde un array</h2>
+    <div id="contenedor-lista"></div>
+    <button id="boton-generar-lista">Generar lista</button>
+  </section>
+
+  <!--
+    ============================================================
+    5. Reaccionar a eventos: addEventListener
+    ============================================================
+    addEventListener("click", funcion) le dice al elemento "cuando te
+    hagan click, ejecutá esta función". Todos los ejemplos de arriba
+    usan este mismo mecanismo para reaccionar a los botones.
+  -->
+  <script src="07-dom-basico.js"></script>
+</body>
+</html>

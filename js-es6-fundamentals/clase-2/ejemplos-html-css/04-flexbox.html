@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 - Flexbox</title>
+  <link rel="stylesheet" href="04-flexbox.css" />
+</head>
+<body>
+
+  <h1>Flexbox</h1>
+
+  <!--
+    ============================================================
+    1. Navbar con logo a la izquierda y links a la derecha
+    ============================================================
+    display: flex convierte al contenedor en un "flex container": sus hijos
+    directos (acá, .logo y <nav>) pasan a acomodarse en fila (por defecto)
+    en vez de apilarse uno debajo del otro como bloques normales.
+
+    justify-content: space-between empuja el primer hijo hacia el extremo
+    izquierdo y el último hacia el extremo derecho, repartiendo el espacio
+    sobrante entre ellos.
+  -->
+  <h2>1. Navbar (justify-content: space-between)</h2>
+  <div class="navbar">
+    <div class="logo">MiLogo</div>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </div>
+
+  <!--
+    ============================================================
+    2. Fila de 3 cards centradas
+    ============================================================
+    align-items: center centra los hijos en el eje CRUZADO (vertical,
+    cuando la dirección es fila) — útil cuando las cards tienen distinta altura.
+
+    gap agrega espacio ENTRE los hijos, sin necesidad de márgenes manuales
+    en cada card (y sin generar margen extra al principio o al final).
+  -->
+  <h2>2. Cards centradas (align-items + gap)</h2>
+  <div class="fila-cards">
+    <div class="card">Card 1</div>
+    <div class="card alta">Card 2 (más alta)</div>
+    <div class="card">Card 3</div>
+  </div>
+
+  <!--
+    ============================================================
+    3. flex-wrap: las cards pasan a la siguiente línea si no entran
+    ============================================================
+    Por defecto, flexbox intenta achicar los elementos para que TODOS
+    entren en una sola fila (flex-wrap: nowrap). Con flex-wrap: wrap,
+    en cambio, si no entran en el ancho disponible, los que sobran
+    "saltan" a una nueva línea, conservando su tamaño.
+  -->
+  <h2>3. flex-wrap: wrap</h2>
+  <div class="fila-cards con-wrap">
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+    <div class="card">Card 4</div>
+    <div class="card">Card 5</div>
+    <div class="card">Card 6</div>
+  </div>
+
+</body>
+</html>
